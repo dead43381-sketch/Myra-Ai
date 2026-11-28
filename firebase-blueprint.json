@@ -1,0 +1,183 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Myra companion settings, emotional state, and relationship bond for the signed-in user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the owner."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User's display name for Myra to address."
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "enum": ["BANGLISH", "HINGLISH", "ENGLISH", "AUTO"],
+          "description": "Preferred conversation language mode."
+        },
+        "activeModel": {
+          "type": "string",
+          "enum": ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-4-argon"],
+          "description": "Active Gemini model selected for Myra."
+        },
+        "currentMood": {
+          "type": "string",
+          "enum": ["AFFECTIONATE", "HAPPY", "CARING", "PLAYFUL", "SAD", "UPSET", "EXCITED", "THOUGHTFUL"],
+          "description": "Myra's current emotional state."
+        },
+        "affectionScore": {
+          "type": "integer",
+          "description": "Companion warmth/bond score from 0 to 100."
+        },
+        "voiceId": {
+          "type": "string",
+          "description": "ElevenLabs voice ID for Myra."
+        },
+        "wakeWordEnabled": {
+          "type": "boolean",
+          "description": "Whether background Say Myra wake-word listening is preferred."
+        },
+        "elevenLabsEnabled": {
+          "type": "boolean",
+          "description": "Whether ElevenLabs HD voice synthesis is preferred over device TTS."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "preferredLanguage",
+        "activeModel",
+        "currentMood",
+        "affectionScore",
+        "voiceId",
+        "wakeWordEnabled",
+        "elevenLabsEnabled",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Conversation turn between the user and Myra with emotion and action metadata.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the owner."
+        },
+        "sender": {
+          "type": "string",
+          "enum": ["USER", "MYRA"],
+          "description": "Who sent the message."
+        },
+        "text": {
+          "type": "string",
+          "description": "Message body."
+        },
+        "emotion": {
+          "type": "string",
+          "enum": ["AFFECTIONATE", "HAPPY", "CARING", "PLAYFUL", "SAD", "UPSET", "EXCITED", "THOUGHTFUL"],
+          "description": "Emotional tone of the message."
+        },
+        "language": {
+          "type": "string",
+          "enum": ["BANGLISH", "HINGLISH", "ENGLISH"],
+          "description": "Detected or spoken language."
+        },
+        "actionSummary": {
+          "type": "string",
+          "description": "Optional summary of phone action triggered by Myra."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "sender",
+        "text",
+        "emotion",
+        "language",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MemoryItem": {
+      "title": "MemoryItem",
+      "description": "Personal memory fact that Myra remembers about the user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the owner."
+        },
+        "fact": {
+          "type": "string",
+          "description": "Fact or preference learned about the user."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["PREFERENCE", "RELATIONSHIP", "SCHEDULE", "PERSON", "MOOD"],
+          "description": "Memory category."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "fact",
+        "category",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Companion profile and emotional state for each authenticated user."
+    },
+    "/users/{userId}/messages/{messageId}": {
+      "schema": {
+        "$ref": "#/entities/ChatMessage"
+      },
+      "description": "Persistent conversation history with Myra."
+    },
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": {
+        "$ref": "#/entities/MemoryItem"
+      },
+      "description": "Long-term personal memories learned by Myra."
+    }
+  }
+}

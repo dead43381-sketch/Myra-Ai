@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">Myra</string>
+    <string name="tagline_myra">Tomar kachei achi • Always here for you</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="nav_companion">Myra</string>
+    <string name="nav_control">Phone</string>
+    <string name="nav_memories">Soul</string>
+    <string name="nav_settings">Studio</string>
+    <string name="wake_service_channel_name">Myra Voice Companion</string>
+    <string name="wake_service_channel_desc">Keeps Myra listening in the background and on the lock screen for her name.</string>
+    <string name="wake_alert_channel_name">Myra Wake Alerts</string>
+    <string name="wake_alert_channel_desc">Wakes Myra onto the screen when you call her name.</string>
+</resources>
